@@ -64,6 +64,11 @@
           sharedModules = [
             plasma-manager.homeModules.plasma-manager
             prismix.homeModules.default
+
+            ({ lib, ... }: {
+              nixpkgs.overlays = lib.mkForce null;
+            })
+
             ({ pkgs, ... }: {
               home.stateVersion = "26.05";
               programs.rbw = {
@@ -82,6 +87,13 @@
         inputs.sops-nix.nixosModules.default
         inputs.sopsidy.nixosModules.default
         ./configuration.nix
+
+        ({ ... }: {
+          nixpkgs.overlays = [
+            prismix.overlays.default
+          ];
+        })
+
         home-manager.nixosModules.default
         homeManagerModule
         stylix.nixosModules.stylix

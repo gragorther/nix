@@ -117,6 +117,7 @@ in
 
   stylix.enable = false;
   stylix = {
+    overlays.enable = false;
     polarity = "dark";
     image = ./beri.jpg;
     base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-macchiato.yaml";
