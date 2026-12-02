@@ -10,6 +10,42 @@
 }:
 
 {
+  programs.chromium = {
+    enable = true;
+
+    extraOpts = {
+      # Preferred website languages, in order
+      ForcedLanguages = [
+        "en-GB"
+        "sl"
+      ];
+
+      # Spellcheck
+      SpellcheckEnabled = true;
+      SpellcheckLanguage = [
+        "en-GB"
+        "sl"
+      ];
+
+      # Disable AI features
+      AIModeSettings = 1;
+      AutofillGenAiSettings = 2;
+      AutofillPredictionSettings = 2;
+      ChromeSuggestionsSettings = 1;
+      CreateThemesSettings = 2;
+      DevToolsGenAiSettings = 2;
+      GeminiActOnWebSettings = 1;
+      GenAILocalFoundationalModelSettings = 1;
+      HelpMeWriteSettings = 2;
+      HistorySearchSettings = 2;
+      SearchContentSharingSettings = 1;
+      SmartTabSharingSettings = 1;
+      TabCompareSettings = 2;
+      ThirdPartyAiChatSettings = 1;
+      TryOnYouSettings = 2;
+      VoiceTypingSettings = 2;
+    };
+  };
   nixpkgs.overlays = [
     (final: prev: {
       pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
