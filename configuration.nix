@@ -3,29 +3,78 @@
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
 {
-  config,
-  lib,
   pkgs,
   ...
 }:
-
+let
+  languages = [
+    "en-GB"
+    "sl"
+  ];
+in
 {
+
   programs.chromium = {
     enable = true;
 
+    initialPrefs = {
+      credentials_enable_autosignin = false;
+      translate_blocked_languages = languages;
+    };
+
     extraOpts = {
       # Preferred website languages, in order
-      ForcedLanguages = [
-        "en-GB"
-        "sl"
-      ];
+      ForcedLanguages = languages;
 
       # Spellcheck
       SpellcheckEnabled = true;
-      SpellcheckLanguage = [
-        "en-GB"
-        "sl"
-      ];
+      SpellcheckLanguage = languages;
+
+      "3rdparty" = {
+        extensions = {
+          "nngceckbapebfimnlniiiahkandclblb" = {
+            environment = {
+              base = "https://vaultwarden.gregtech.eu";
+            };
+          };
+          "ddkjiahejlhfcafbddmgiahcphecmpfh" = {
+            "defaultFiltering" = "complete";
+            "disableFirstRunPage" = true;
+            "rulesets" = [
+              "+default"
+              "+annoyances-cookies"
+              "+svn-0"
+              "+annoyances-overlays"
+            ];
+          }; # uBlock Origin
+        };
+      };
+
+      PasswordManagerEnabled = false;
+      PasswordLeakDetectionEnabled = false;
+      AutomatedPasswordChangeSettings = 2; # Do not allow this feature
+
+      ExtensionSettings =
+        builtins.listToAttrs (
+          map
+            (x: {
+              name = x;
+              value = {
+                toolbar_pin = "force_pinned";
+              };
+            })
+            [
+              "nngceckbapebfimnlniiiahkandclblb"
+            ]
+        )
+
+        // {
+          "*" = {
+            toolbar_pin = "default_unpinned";
+          };
+        };
+
+      # pinned extensions
 
       # Disable AI features
       AIModeSettings = 1;
