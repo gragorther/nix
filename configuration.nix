@@ -9,7 +9,7 @@
   ...
 }:
 
-rec {
+{
   nixpkgs.overlays = [
     (final: prev: {
       pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
@@ -28,19 +28,21 @@ rec {
       ];
     })
   ];
+  programs.nix-ld.enable = true;
+
   stylix.enable = false;
   stylix = {
     polarity = "dark";
     image = ./beri.jpg;
     base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-macchiato.yaml";
-  fonts = {
-    sizes = {
-      desktop      = 10; # Status bars, panel elements
-      applications = 11; # Text inside app windows
-      terminal     = 12; # Terminal font size
-      popups       = 10; # Tooltips and notifications
+    fonts = {
+      sizes = {
+        desktop = 10; # Status bars, panel elements
+        applications = 11; # Text inside app windows
+        terminal = 12; # Terminal font size
+        popups = 10; # Tooltips and notifications
+      };
     };
-  };
   };
   nixpkgs.config.allowUnfree = true;
   #  programs.firefox.enable = true;
