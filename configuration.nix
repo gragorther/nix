@@ -93,6 +93,8 @@ in
       ThirdPartyAiChatSettings = 1;
       TryOnYouSettings = 2;
       VoiceTypingSettings = 2;
+
+      NetworkPredictionOptions = 3;
     };
   };
   nixpkgs.overlays = [

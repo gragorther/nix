@@ -25,6 +25,8 @@ let
     mkdir -p "$out"
     ln -s ${dedrmTools}/DeDRM_plugin.zip "$out/DeDRM_plugin.zip"
   '';
+
+  chromiumDesktop = "chromium-browser.desktop";
 in
 {
   imports = lib.filesystem.listFilesRecursive ./modules;
@@ -74,6 +76,18 @@ in
       bat
     ]
     ++ [ pkgs-pr.logseq_2 ];
+
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "text/html" = [ chromiumDesktop ];
+      "application/xhtml+xml" = chromiumDesktop;
+      "x-scheme-handler/http" = chromiumDesktop;
+      "x-scheme-handler/https" = chromiumDesktop;
+      "x-scheme-handler/about" = chromiumDesktop;
+      "x-scheme-handler/unknown" = chromiumDesktop;
+    };
+  };
   programs = {
     calibre = {
 
