@@ -127,6 +127,7 @@ in
   programs.bash.enable = true;
   home.sessionVariables = {
     SSH_AUTH_SOCK = "/home/gregor/.bitwarden-ssh-agent.sock";
+    DEFAULT_BROWSER = lib.getExe pkgs.chromium;
   };
   xdg.dataFile."applications/firefox.desktop".source = firefox_desktop;
 }
