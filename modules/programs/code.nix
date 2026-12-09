@@ -7,7 +7,7 @@
         jnoortheen.nix-ide
         haskell.haskell
         llvm-vs-code-extensions.vscode-clangd
-
+        release-candidate.vscode-scheme-repl
         detachhead.basedpyright
         charliermarsh.ruff
       ];
