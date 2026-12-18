@@ -43,6 +43,7 @@ in
   home.packages =
     with pkgs;
     [
+      sl
       xeyes
       ruff
       ladybird
@@ -86,6 +87,8 @@ in
       "x-scheme-handler/https" = chromiumDesktop;
       "x-scheme-handler/about" = chromiumDesktop;
       "x-scheme-handler/unknown" = chromiumDesktop;
+      "x-scheme-handler/mailto" = "thunderbird.desktop";
+      "message/rfc822" = "thunderbird.desktop";
     };
   };
   programs = {
