@@ -27,8 +27,23 @@ let
   '';
 
   chromiumDesktop = "chromium-browser.desktop";
+  git_credential_oauth = pkgs.git-credential-oauth.overrideAttrs (
+    finalAttrs: prevAttrs: {
+      version = "0.18.2";
+
+      src = pkgs.fetchFromGitHub {
+        owner = "hickford";
+        repo = "git-credential-oauth";
+        rev = "v${finalAttrs.version}";
+        hash = "sha256-f7epctqXqtY2qaEBGOjwUhblDDugk56NLDTTTzyZy90=";
+      };
+
+      vendorHash = "sha256-ActdfhT4SOWFjXz9XXx1AAnfRQbdTeID79dI8L+WuIc=";
+    }
+  );
 in
 {
+
   imports = lib.filesystem.listFilesRecursive ./modules;
   #  imports = [ pkgs.prismix.homeModules.default ];
   # This value determines the Home Manager release that your
@@ -43,10 +58,11 @@ in
   home.packages =
     with pkgs;
     [
+
       sl
       xeyes
       ruff
-      ladybird
+      #ladybird
       traceroute
       steamcmd
       calc
@@ -76,7 +92,9 @@ in
       dig
       bat
     ]
-    ++ [ pkgs-pr.logseq_2 ];
+    ++ [
+      pkgs-pr.logseq_2
+    ];
 
   xdg.mimeApps = {
     enable = true;
@@ -103,7 +121,10 @@ in
       ];
     };
     rbw.enable = true;
-    git-credential-oauth.enable = true;
+    git-credential-oauth = {
+      enable = true;
+      package = git_credential_oauth;
+    };
     git = {
       enable = true;
       settings = {

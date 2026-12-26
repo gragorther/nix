@@ -1,5 +1,7 @@
 { pkgs, ... }: {
   programs.prismlauncher = {
+    useOverlay = true;
+
     enable = true;
 
     config.java = {
